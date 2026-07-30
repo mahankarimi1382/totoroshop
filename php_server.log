@@ -1,0 +1,160 @@
+[Thu Jul 30 08:54:52 2026] PHP 8.3.6 Development Server (http://127.0.0.1:8000) started
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55330 Accepted
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55330 [200]: GET /index.html
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55330 Closing
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55332 Accepted
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55344 Accepted
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55346 Accepted
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55348 Accepted
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55352 Accepted
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55362 Accepted
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55332 [200]: GET /assets/css/global.css
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55344 [200]: GET /assets/css/landing.css
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55346 [200]: GET /assets/js/main.js
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55332 Closing
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55344 Closing
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55346 Closing
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55348 [200]: GET /assets/js/landing-page.js
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55352 [200]: GET /assets/js/whatsapp-float.js
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55362 [200]: GET /assets/pics/hero.png
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55348 Closing
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55352 Closing
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55362 Closing
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55370 Accepted
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55370 [200]: GET /assets/js/cart.js
+[Thu Jul 30 08:56:21 2026] 127.0.0.1:55370 Closing
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55386 Accepted
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55394 Accepted
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55402 Accepted
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55386 [200]: GET /assets/fonts/Morabba-Medium.woff2
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55394 [200]: GET /assets/fonts/Morabba-Regular.woff2
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55402 [200]: GET /assets/fonts/Vazir-FD-WOL.woff2
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55386 Closing
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55394 Closing
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55402 Closing
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55414 Accepted
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55414 [200]: GET /assets/fonts/Vazir-Medium-FD-WOL.woff2
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55414 Closing
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55422 Accepted
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55422 [200]: GET /assets/js/WAsvg/cdnlogo.com_whatsapp-icon.svg
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55422 Closing
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55438 Accepted
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55454 Accepted
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55458 Accepted
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55460 Accepted
+[Thu Jul 30 08:56:22 2026] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/categories.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55438 [500]: GET /api/categories.php - Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/categories.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55438 Closing
+[Thu Jul 30 08:56:22 2026] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/product_featured.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55454 [500]: GET /api/product_featured.php - Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/product_featured.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55454 Closing
+[Thu Jul 30 08:56:22 2026] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/product_vitrin.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55458 [500]: GET /api/product_vitrin.php - Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/product_vitrin.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55458 Closing
+[Thu Jul 30 08:56:22 2026] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/product_collection.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55460 [500]: GET /api/product_collection.php - Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/product_collection.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:22 2026] 127.0.0.1:55460 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55474 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55474 [200]: GET /product.html?id=1
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55474 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55490 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55492 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55502 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55504 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55512 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55514 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55490 [200]: GET /assets/css/product.css
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55490 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55492 [200]: GET /assets/css/global.css
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55492 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55504 [200]: GET /assets/css/landing.css
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55504 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55502 [200]: GET /assets/js/product-page.js
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55512 [404]: GET /assets/pics/size-guide.jpeg - No such file or directory
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55512 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55514 [200]: GET /assets/js/main.js
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55502 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55514 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55522 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55524 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55526 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55532 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55538 Accepted
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55522 [200]: GET /assets/fonts/Vazir-FD-WOL.woff2
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55522 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55524 [200]: GET /assets/fonts/Morabba-Medium.woff2
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55524 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55526 [200]: GET /assets/fonts/Morabba-Regular.woff2
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55532 [200]: GET /assets/fonts/Vazir-Medium-FD-WOL.woff2
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55538 [200]: GET /assets/js/cart.js
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55526 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55532 Closing
+[Thu Jul 30 08:56:25 2026] 127.0.0.1:55538 Closing
+[Thu Jul 30 08:56:26 2026] 127.0.0.1:55542 Accepted
+[Thu Jul 30 08:56:26 2026] 127.0.0.1:55558 Accepted
+[Thu Jul 30 08:56:26 2026] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/categories.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:26 2026] 127.0.0.1:55542 [500]: GET /api/categories.php - Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/categories.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:26 2026] 127.0.0.1:55542 Closing
+[Thu Jul 30 08:56:26 2026] PHP Fatal error:  Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/products-by-id.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:26 2026] 127.0.0.1:55558 [500]: GET /api/products-by-id.php?ids=1 - Uncaught mysqli_sql_exception: No such file or directory in /app/api/config/db.php:7
+Stack trace:
+#0 /app/api/config/db.php(7): mysqli_connect()
+#1 /app/api/products-by-id.php(3): require('...')
+#2 {main}
+  thrown in /app/api/config/db.php on line 7
+[Thu Jul 30 08:56:26 2026] 127.0.0.1:55558 Closing

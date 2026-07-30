@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وفا سیگار | آرامش در پیچش تنباکو</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/landing.css">
+    <link rel="icon" type="image/png" href="assets/pics/favicon.png">
+</head>
+
+<body>
+
+    <!-- مخزن آیکون‌های مینیمال (Thin Lines) کاملاً آفلاین -->
+    <svg style="display: none;">
+        <!-- آیکون کیسه خرید به جای سبد خرید چرخ‌دار -->
+        <symbol id="icon-bag" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </symbol>
+        <!-- آیکون جستجوی ظریف -->
+        <symbol id="icon-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </symbol>
+        <!-- آیکون کاربر (حساب کاربری) -->
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+        </symbol>
+        <!-- منوی همبرگری ظریف -->
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </symbol>
+    </svg>
+
+    <!-- هدر مینیمال -->
+    <header>
+        <div class="container flex items-center justify-between">
+
+            <!-- دکمه منو موبایل (فقط در سایز کوچک نمایش داده می‌شود) -->
+            <button class="mobile-menu-btn" aria-label="منو"><svg class="icon-svg">
+                    <use href="#icon-menu"></use>
+                </svg></button>
+
+            <!-- منوی اصلی (ناوبری متنی) -->
+            <nav class="main-nav">
+                <a href="index.html">صفحه اصلی</a>
+                <a href="shop.html">فروشگاه</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">دسته‌بندی‌ها</a>
+                    <div class="dropdown-menu" id="categories-dropdown">
+                        <!-- دسته‌بندی‌ها توسط JS بارگذاری می‌شوند -->
+                    </div>
+                </div>
+                <a href="index.html#new-arrivals">جدیدترین‌ها</a>
+                <a href="shop.html?featured=1" class="nav-featured">طراحی ویژه</a>
+            </nav>
+
+            <!-- لوگوی تایپوگرافی برند -->
+            <div class="brand-logo-container">
+                <span class="brand-logo-text">وفا سیگار</span>
+            </div>
+
+            <!-- آیکون‌های سمت چپ -->
+            <div class="header-actions">
+                <a href="cart.html" aria-label="کیسه خرید" class="cart-btn">
+                    سبد خرید
+                    <svg class="icon-svg">
+                        <use href="#icon-bag"></use>
+                    </svg>
+                    <span class="bag-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش اصلی (Lookbook Hero) -->
+    <section class="hero container transition-all duration-1000 opacity-0 translate-y-10">
+        <div class="hero-layout">
+            <div class="hero-text">
+                <span class="hero-season">آرامش در هر پیچش تنباکو</span>
+                <span class="subhero-season">Ritualistic Relaxation  /  Premium Craftsmanship</span>
+
+                <h1 class="hero-title">وفا سیگار</h1>
+                <h3 class="hero-subtitle">یک تجربه آرام، متفکرانه و شاعرانه</h3>
+                <p class="hero-description">
+                    وفا سیگار برای کسانی است که به دنبال تفاوت در جزئیات و آرامش عمیق هستند. آمیزه‌ای از طعم اصیل و طراحی مینی‌مالیستی مدرن، تا هر لحظه از همراهی شما، تبدیل به یک آیین آرامش‌بخش شود.
+                    <span class="arrow">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"></path>
+                            <path d="M19 12l-7 7-7-7"></path>
+                        </svg>
+                    </span>
+                </p>
+                <a href="#collections" class="hero-btn">مشاهده کالکشن‌ها</a>
+            </div>
+
+            <!-- جایگاه عکس برند وفا سیگار -->
+            <div class="hero-image">
+                <img src="assets/pics/hero.png" alt="وفا سیگار" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- دسته‌بندی‌های تصویری (Grid) -->
+    <section class="container transition-all duration-1000 opacity-0 translate-y-10" id="collections">
+        <div class="section-header">
+            <h2 class="section-title">محصولات ویژه و برتر</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="collections-grid" id="featured-collections">
+            <!-- محصولات ویژه توسط جاوااسکریپت اینجا قرار می‌گیرند -->
+        </div>
+    </section>
+
+    <!-- محصولات جدید (New Arrivals) -->
+    <section class="container transition-all duration-1000 opacity-0 translate-y-10" id="new-arrivals">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+            <h2 class="section-title" style="margin: 0;">تازه‌ترین محصولات</h2>
+            <a href="shop.html" style="font-size: 0.9rem; border-bottom: 1px solid var(--primary); padding-bottom: 2px; color: var(--primary);">نمایش همه</a>
+        </div>
+
+        <!-- این کانتینر توسط جاوااسکریپت پر می‌شود -->
+        <div id="product-grid" class="product-scroll">
+            <!-- محصولات اینجا رندر می‌شوند -->
+        </div>
+    </section>
+
+    <!-- کالکشن‌های محدود -->
+    <section class="container transition-all duration-1000 opacity-0 translate-y-10" id="limited-collections">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+            <h2 class="section-title" style="margin: 0;">کالکشن‌های محدود و خاص</h2>
+            <a href="shop.html" style="font-size: 0.9rem; border-bottom: 1px solid var(--primary); padding-bottom: 2px; color: var(--primary);">نمایش همه</a>
+        </div>
+
+        <!-- این کانتینر توسط جاوااسکریپت پر می‌شود -->
+        <div id="collection-grid" class="product-scroll">
+            <!-- محصولات اینجا رندر می‌شوند -->
+        </div>
+    </section>
+
+    <!-- خبرنامه -->
+    <section class="newsletter transition-all duration-1000 opacity-0 translate-y-10">
+        <div class="container">
+            <h2>به کلوپ وفا سیگار بپیوندید</h2>
+            <p>برای دریافت اخبار کالکشن‌های جدید و کدهای تخفیف اختصاصی عضو شوید</p>
+            <form id="newsletterForm" class="newsletter-form">
+                <input type="tel" id="newsletterPhone" placeholder="شماره موبایل شما" inputmode="numeric" pattern="[0-9]*" required>
+                <button type="submit">ثبت‌نام</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- فوتر لوکس مونوکروم -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- ستون برند -->
+                <div class="footer-brand">
+                    <div class="brand-logo-container">
+                        <span class="brand-logo-text" style="font-size: 2rem;">وفا سیگار</span>
+                    </div>
+                    <p>
+                        طراحی شده برای کسانی که کیفیت، دوام و زیبایی بدون تکلف را درک می‌کنند و به دنبال تجربه‌ای متفاوت و اصیل از ریچوال تنباکو هستند.
+                    </p>
+                </div>
+
+                <!-- ستون راهنما -->
+                <div>
+                    <h4 class="footer-title">خدمات مشتریان</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://wa.me/989305485308">پیگیری سفارش</a></li>
+                        <li><a href="#">رویه بازگشت کالا</a></li>
+                        <li><a href="#">راهنمای محصولات</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                    </ul>
+                </div>
+
+                <!-- ستون درباره -->
+                <div>
+                    <h4 class="footer-title">درباره برند</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">داستان وفا سیگار</a></li>
+                        <li><a href="#">هنر و آیین پیچش تنباکو</a></li>
+                        <li><a href="#">مسئولیت اجتماعی</a></li>
+                        <li><a href="#">تماس با ما</a></li>
+                    </ul>
+                </div>
+
+                <!-- ستون تماس -->
+                <div>
+                    <h4 class="footer-title">بوتیک‌ها و تماس</h4>
+                    <ul class="footer-links">
+                        <li style="direction: ltr; text-align: right; margin-top: 1rem;">+98 930 548 5308</li>
+                        <li style="direction: ltr; text-align: right;">info@vafacigar.com</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © ALL RIGHTS RESERVED. 2026 VAFA CIGAR STUDIO
+                    <br/>
+                    کلیه حقوق مادی و معنوی مربوط به وفا سیگار می‌باشد.
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/mawhwan/" target="_blank" rel="noopener noreferrer" style="display: inline-block; width: 24px; height: 24px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/landing-page.js" defer></script>
+    <script type="module" src="assets/js/whatsapp-float.js" defer></script>
+
+</body>
+
+</html>

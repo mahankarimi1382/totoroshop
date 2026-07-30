@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت محصولات | Vafa Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/admin/products.css">
+  <style>
+  .color-options-admin {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.color-btn-admin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+}
+.color-btn-admin:hover {
+  border-color: #999;
+}
+.color-btn-admin.selected {
+  border-color: #111;
+  background-color: #f0f0f0;
+  font-weight: 600;
+}
+.color-btn-admin .swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  display: inline-block;
+}
+    :root {
+      --sidebar-width: 250px;
+      --sidebar-bg: #111;
+      --sidebar-text: #fff;
+      --page-bg: #f8f9fa;
+      --card-bg: #fff;
+      --border-color: #e9ecef;
+      --text-main: #111;
+      --text-muted: #777;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      display: flex;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      height: 100vh;
+      position: fixed;
+      inset-inline-start: 0;
+      top: 0;
+      padding: 2rem 1.4rem;
+      border-inline-end: 1px solid #222;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar h2 {
+      font-size: 1rem;
+      letter-spacing: 0.24em;
+      margin: 0 0 2.5rem 0;
+      text-align: center;
+      font-weight: 600;
+    }
+    .nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .nav-links li {
+      margin-bottom: 0.5rem;
+    }
+    .nav-links a {
+      color: #bdbdbd;
+      text-decoration: none;
+      font-size: 0.92rem;
+      display: block;
+      padding: 0.7rem 0.9rem;
+      line-height: 1.4;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      border-color: #2a2a2a;
+      background-color: #171717;
+    }
+    .main-content {
+      margin-right: var(--sidebar-width);
+      flex-grow: 1;
+      padding: 2.5rem 2.5rem 3rem;
+      min-width: 0;
+    }
+    .mobile-topbar {
+      display: none;
+    }
+    @media (max-width: 960px) {
+      body { display: block; }
+      .sidebar {
+        transform: translateX(100%);
+        transition: transform 0.25s ease;
+        z-index: 50;
+        width: min(280px, 86vw);
+      }
+      .sidebar.active { transform: translateX(0); }
+      .main-content { margin-right: 0; padding: 5rem 1rem 1.5rem; }
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        position: fixed;
+        top: 0;
+        inset-inline: 0;
+        z-index: 60;
+        background: rgba(248, 249, 250, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.85rem 1rem;
+      }
+    }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      margin: auto;
+      border: 4px solid #e5e5e5;
+      border-top: 4px solid #111;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 120px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <button class="mobile-menu-btn" id="menuBtn">☰</button>
+  </div>
+  <aside class="sidebar" id="sidebar">
+    <h2>
+      <img src="/assets/pics/vafalogo.png" alt="Vafa" style="width: 200px; filter: grayscale(100%) brightness(0) invert(1);">
+    </h2>
+    <ul class="nav-links">
+      <li><a href="index.html">داشبورد</a></li>
+      <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+      <li><a href="sizes.html">سایزها</a></li>
+      <li><a href="products.html" class="active">محصولات</a></li>
+      <li><a href="orders.html">سفارشات</a></li>
+      <li><a href="customers.html">مشتریان</a></li>
+      <li><a href="/" id="logoutBtn">خروج</a></li>
+    </ul>
+  </aside>
+  <div class="main-content">
+    <div class="header-row">
+      <h1>محصولات</h1>
+      <input type="text" id="searchProduct" placeholder="جستجوی نام محصول..." style="padding:8px;width:220px;border:1px solid #ddd;border-radius:6px">
+      <button class="btn btn-primary" id="addProductBtn">افزودن محصول جدید</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>تصویر</th>
+          <th>نام محصول</th>
+          <th>دسته‌بندی</th>
+          <th>قیمت</th>
+          <th>ویژه</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody id="productsTableBody"></tbody>
+    </table>
+  </div>
+
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle">افزودن محصول</h2>
+      <form id="productForm" enctype="multipart/form-data">
+        <input type="hidden" id="productId">
+       
+        <div class="form-group">
+          <label>نام محصول</label>
+          <input type="text" id="productName" required>
+        </div>
+        <div class="form-group">
+          <label>توضیحات محصول</label>
+          <textarea id="productDescription" rows="4" placeholder="توضیحات..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>قیمت (تومان)</label>
+          <input type="text" id="productPrice" required>
+        </div>
+        <div class="form-group">
+          <label>محدودیت سفارش (تعداد)</label>
+          <input type="number" id="productOrderLimit" min="0" step="1" value="0">
+          <small style="color:#777;display:block;margin-top:4px;">۰ یعنی بدون محدودیت. عددی بیشتر از ۰ یعنی کاربر حداکثر همون تعداد از این محصول رو می‌تونه در سبد خرید خود داشته باشد.</small>
+        </div>
+        <div class="form-group">
+          <label>تصویر محصول</label>
+          <input type="file" id="productImage" name="image" accept="image/*">
+          <div style="margin-top:10px">
+            <img id="imagePreview" style="max-width:200px;display:none;border-radius:10px">
+          </div>
+        </div>
+<div class="form-group">
+          <label>تصاویر ثانویه محصول (اختیاری)</label>
+          <input type="file" id="productSecondaryImages" name="secondary_images[]" accept="image/*" multiple>
+          <small style="color:#777;display:block;margin-top:4px;">در صورت آپلود، جایگزین تصاویر ثانویه قبلی می‌شود.</small>
+          <input type="hidden" id="clearSecondaryImagesFlag" value="0">
+          <button type="button" id="clearSecondaryImagesBtn" style="margin-top:8px;background:#f5f5f5;border:1px solid #ddd;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:0.85rem;">پاک کردن همه تصاویر ثانویه</button>
+          <div id="secondaryImagesPreview" style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;"></div>
+        </div>
+        <div class="form-group">
+          <label>دسته‌بندی</label>
+          <select id="productCategory" required></select>
+        </div>
+<div class="form-group">
+          <label>رنگ‌های موجود محصول</label>
+          <div class="color-options-admin" id="colorOptionsAdmin">
+            <div class="color-btn-admin" data-color="white">
+              <span class="swatch" style="background-color:#ffffff;"></span>
+              <span>سفید</span>
+            </div>
+            <div class="color-btn-admin" data-color="black">
+              <span class="swatch" style="background-color:#000000;"></span>
+              <span>مشکی</span>
+            </div>
+            <div class="color-btn-admin" data-color="sangshooy">
+              <span class="swatch" style="background-color:#8a8a8a;"></span>
+              <span>سنگ‌شور</span>
+            </div>
+          </div>
+        </div>
+        <!-- بخش سایزها -->
+        <div class="form-group" id="sizesSection" style="display:none;">
+          <label>سایزهای تحویل فوری</label>
+          <div id="sizesContainer" style="border:1px solid #ddd;padding:12px;border-radius:8px;max-height:300px;overflow-y:auto;"></div>
+        </div>
+
+        <div class="form-group">
+          <label><input type="checkbox" id="isVitrin"> نمایش در ویترین</label>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="isFeatured"> نمایش در ویژه</label>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="isSoldOut"> محصول Sold Out است</label>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="isCollection"> محصول کالکشن است</label>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="isShow" checked> نمایش در فروشگاه</label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="saveBtn">ذخیره</button>
+          <button type="button" class="btn" onclick="closeModal()">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;justify-content:center;align-items:center;">
+    <div style="background:#fff;padding:30px;border-radius:12px;text-align:center;min-width:280px;">
+      <div class="spinner"></div>
+      <div style="margin-top:15px;font-weight:600">در حال ذخیره...</div>
+    </div>
+  </div>
+
+  <script>
+    let categories = [];
+    let allProducts = [];
+    let currentSizes = [];
+
+    function renderProducts(products) {
+      const body = document.getElementById("productsTableBody");
+      if (!products.length) {
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#777;">محصولی یافت نشد</td></tr>`;
+        return;
+      }
+      body.innerHTML = products.map(p => `
+        <tr>
+          <td><img src="${p.image ? p.image : "../assets/img/no-image.png"}" class="product-img"></td>
+          <td>${p.name}</td>
+          <td>${p.category_name || "-"}</td>
+          <td>${Number(p.price).toLocaleString("fa-IR")}</td>
+          <td>${p.is_featured != 0 ? "✅" : "❌"}</td>
+          <td>
+            <button class="action-btn edit-btn" onclick="editProduct(${p.id})">ویرایش</button>
+            <button class="action-btn delete-btn" onclick="deleteProduct(${p.id})">حذف</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function loadData() {
+      const [prodRes, catRes] = await Promise.all([
+        fetch("../api/admin/products.php"),
+        fetch("../api/admin/categories.php"),
+      ]);
+      allProducts = (await prodRes.json()).data;
+      categories = (await catRes.json()).data;
+      const catSelect = document.getElementById("productCategory");
+      catSelect.innerHTML = '<option value="">بدون دسته</option>' +
+        categories.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+      renderProducts(allProducts);
+    }
+
+    async function loadCategorySizes(categoryId, productId = null) {
+      if (!categoryId) {
+        document.getElementById("sizesSection").style.display = "none";
+        return;
+      }
+      try {
+        const res = await fetch(`../api/admin/category_sizes.php?category_id=${categoryId}`);
+        const data = await res.json();
+        currentSizes = data.data || [];
+        let savedStock = {};
+        if (productId) {
+          try {
+            const stockRes = await fetch(`../api/admin/product_sizes.php?product_id=${productId}`);
+            const stockData = await stockRes.json();
+            if (stockData.success) {
+              stockData.data.forEach(item => {
+                savedStock[item.size_id] = item.is_in_stock == 1;
+              });
+            }
+          } catch(e) {}
+        }
+        const container = document.getElementById("sizesContainer");
+        container.innerHTML = currentSizes.map(size => {
+          const isChecked = savedStock[size.id] !== undefined ? savedStock[size.id] : true;
+          return `
+            <div style="display:flex; align-items:center; gap:15px; padding:8px 0; border-bottom:1px solid #eee;">
+              <strong style="width:100px;">${size.size_name}</strong>
+              <label style="display:flex;align-items:center;gap:8px;">
+                <input type="checkbox" class="in-stock" data-size-id="${size.id}" ${isChecked ? 'checked' : ''}>
+                <span>تحویل فوری</span>
+              </label>
+            </div>
+          `;
+        }).join("");
+        document.getElementById("sizesSection").style.display = "block";
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.getElementById("productCategory").addEventListener("change", function() {
+      loadCategorySizes(this.value);
+    });
+
+    const modal = document.getElementById("productModal");
+    const productPrice = document.getElementById("productPrice");
+    productPrice.addEventListener("input", function () {
+      let value = this.value.replace(/\D/g, "");
+      this.value = value ? Number(value).toLocaleString("en-US") : "";
+    });
+
+    document.getElementById("addProductBtn").onclick = () => {
+      document.getElementById("productForm").reset();
+      document.getElementById("isShow").checked = true;
+      document.getElementById("isSoldOut").checked = false;
+      document.getElementById("isCollection").checked = false;
+      document.getElementById("productId").value = "";
+      document.getElementById("productOrderLimit").value = 0;
+      document.getElementById("imagePreview").style.display = "none";
+      document.getElementById("modalTitle").textContent = "افزودن محصول";
+      document.getElementById("sizesSection").style.display = "none";
+      document.getElementById("secondaryImagesPreview").innerHTML = "";
+      document.getElementById("clearSecondaryImagesFlag").value = "0";
+
+      setSelectedColors([]);
+      modal.style.display = "block";
+    };
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    async function editProduct(id) {
+      const res = await fetch(`../api/admin/products.php?id=${id}`);
+      const data = await res.json();
+      const product = data.data;
+
+      document.getElementById("productId").value = product.id;
+      document.getElementById("productName").value = product.name;
+      document.getElementById("productDescription").value = product.description || "";
+      document.getElementById("productPrice").value = Number(product.price).toLocaleString("en-US");
+      document.getElementById("productCategory").value = product.category_id || "";
+      document.getElementById("productOrderLimit").value = product.order_limit ?? 0;
+     setSelectedColors(product.colors ? product.colors.split(',') : []);
+      document.getElementById("isFeatured").checked = product.is_featured == 1;
+      document.getElementById("isVitrin").checked = product.is_vitrin == 1;
+      document.getElementById("isSoldOut").checked = product.is_sold_out == 1;
+      document.getElementById("isCollection").checked = product.is_collection == 1;
+      document.getElementById("isShow").checked = product.is_show == 1;
+
+      const preview = document.getElementById("imagePreview");
+      if (product.image) {
+        preview.src = product.image;
+        preview.style.display = "block";
+      }
+const secPreview = document.getElementById("secondaryImagesPreview");
+      secPreview.innerHTML = "";
+      document.getElementById("clearSecondaryImagesFlag").value = "0";
+      document.getElementById("productSecondaryImages").value = "";
+      if (product.secondary_images) {
+        try {
+          const imgs = JSON.parse(product.secondary_images);
+          if (Array.isArray(imgs)) {
+            imgs.forEach(src => {
+              const img = document.createElement("img");
+              img.src = src;
+              img.style.cssText = "width:70px;height:70px;object-fit:cover;border-radius:8px;border:1px solid #ddd;";
+              secPreview.appendChild(img);
+            });
+          }
+        } catch (e) {}
+      }
+      document.getElementById("modalTitle").textContent = "ویرایش محصول";
+      modal.style.display = "block";
+      if (product.category_id) {
+        await loadCategorySizes(product.category_id, product.id);
+      }
+    }
+
+    document.getElementById("productForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById("saveBtn");
+      const loadingOverlay = document.getElementById("loadingOverlay");
+     
+      saveBtn.disabled = true;
+      saveBtn.textContent = "در حال ذخیره...";
+      loadingOverlay.style.display = "flex";
+
+      try {
+        const formData = new FormData();
+        formData.append("id", document.getElementById("productId").value);
+        formData.append("name", document.getElementById("productName").value);
+        formData.append("description", document.getElementById("productDescription").value);
+        formData.append("price", document.getElementById("productPrice").value.replace(/,/g, ""));
+        formData.append("category_id", document.getElementById("productCategory").value);
+        formData.append("order_limit", document.getElementById("productOrderLimit").value || 0);
+        formData.append("is_featured", document.getElementById("isFeatured").checked ? 1 : 0);
+        formData.append("is_vitrin", document.getElementById("isVitrin").checked ? 1 : 0);
+        formData.append("is_sold_out", document.getElementById("isSoldOut").checked ? 1 : 0);
+        formData.append("is_collection", document.getElementById("isCollection").checked ? 1 : 0);
+        formData.append("is_show", document.getElementById("isShow").checked ? 1 : 0);
+formData.append("colors", getSelectedColors().join(','));
+        const sizeData = [];
+        document.querySelectorAll('#sizesContainer input.in-stock').forEach(cb => {
+          sizeData.push({
+            size_id: cb.dataset.sizeId,
+            is_in_stock: cb.checked ? 1 : 0
+          });
+        });
+        formData.append("sizes", JSON.stringify(sizeData));
+
+        const imageFile = document.getElementById("productImage").files[0];
+        if (imageFile) formData.append("image", imageFile);
+const secondaryFiles = document.getElementById("productSecondaryImages").files;
+        Array.from(secondaryFiles).forEach(file => {
+          formData.append("secondary_images[]", file);
+        });
+        formData.append("clear_secondary_images", document.getElementById("clearSecondaryImagesFlag").value);
+        const res = await fetch("../api/admin/products.php", { method: "POST", body: formData });
+        const result = await res.json();
+
+        if (result.success) {
+          closeModal();
+          await loadData();
+        } else {
+          alert("خطا: " + (result.message || "مشکلی رخ داده است"));
+        }
+      } catch (error) {
+        console.error(error);
+        alert("خطا در ارتباط با سرور");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "ذخیره";
+        loadingOverlay.style.display = "none";
+      }
+    };
+
+    async function deleteProduct(id) {
+      if (confirm("آیا از حذف این محصول مطمئن هستید؟")) {
+        await fetch(`../api/admin/products.php?id=${id}`, { method: "DELETE" });
+        loadData();
+      }
+    }
+document.querySelectorAll('#colorOptionsAdmin .color-btn-admin').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('selected');
+  });
+});
+
+function getSelectedColors() {
+  return Array.from(document.querySelectorAll('#colorOptionsAdmin .color-btn-admin.selected'))
+    .map(btn => btn.dataset.color);
+}
+
+function setSelectedColors(colorsArray) {
+  document.querySelectorAll('#colorOptionsAdmin .color-btn-admin').forEach(btn => {
+    if (colorsArray.includes(btn.dataset.color)) {
+      btn.classList.add('selected');
+    } else {
+      btn.classList.remove('selected');
+    }
+  });
+}
+document.getElementById("productSecondaryImages").addEventListener("change", function () {
+  const preview = document.getElementById("secondaryImagesPreview");
+  preview.innerHTML = "";
+  Array.from(this.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      img.style.cssText = "width:70px;height:70px;object-fit:cover;border-radius:8px;border:1px solid #ddd;";
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+});
+document.getElementById("clearSecondaryImagesBtn").addEventListener("click", () => {
+  document.getElementById("productSecondaryImages").value = "";
+  document.getElementById("secondaryImagesPreview").innerHTML = "";
+  document.getElementById("clearSecondaryImagesFlag").value = "1";
+});
+    document.getElementById("searchProduct").addEventListener("input", function () {
+      const val = this.value.toLowerCase();
+      renderProducts(allProducts.filter(p => p.name.toLowerCase().includes(val)));
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      fetch('../api/admin/logout.php').then(() => window.location.href = 'login.html');
+    });
+
+    const sidebar = document.getElementById('sidebar');
+    const menuBtn = document.getElementById('menuBtn');
+    if (menuBtn) menuBtn.addEventListener('click', () => sidebar.classList.toggle('active'));
+
+    loadData();
+  </script>
+</body>
+</html>

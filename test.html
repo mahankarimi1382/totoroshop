@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تست ارسال پیامک</title>
+<style>
+  body { font-family: Tahoma, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+  label { display: block; margin-top: 12px; font-weight: bold; }
+  input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 16px; box-sizing: border-box; font-family: Tahoma; }
+  button { padding: 10px 20px; cursor: pointer; }
+  #result { margin-top: 16px; padding: 12px; background: #f4f4f4; border-radius: 6px; white-space: pre-wrap; }
+  .pattern-preview { font-size: 13px; color: #555; background: #fafafa; padding: 8px; border-radius: 6px; margin-bottom: 10px; }
+  .pending-note { color: #b45309; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h2>تست ارسال پیامک (الگوی تاییدشده)</h2>
+  <form id="smsForm">
+    <label>شماره گیرنده (to):</label>
+    <input type="text" name="to" placeholder="0912xxxxxxx" required>
+
+    <label>انتخاب الگوی پیامک:</label>
+    <select id="patternSelect" required>
+      <option value="">-- انتخاب کنید --</option>
+      <option value="495064" data-args="نام مشتری,شماره سفارش,کد پیگیری">تایید سفارش به مشتری</option>
+      <option value="495063" data-args="شماره سفارش,نام مشتری,شماره تماس,مبلغ (تومان)">اطلاع‌رسانی سفارش به ادمین</option>
+      <option value="495065" data-args="نام مشتری">پیام ثابت خوشامدگویی (منتظر تایید ⚠️)</option>
+    </select>
+
+    <div id="patternPreview" class="pattern-preview" style="display:none;"></div>
+
+    <div id="argsContainer"></div>
+
+    <button type="submit">ارسال</button>
+  </form>
+  <div id="result"></div>
+
+<script>
+const patternTexts = {
+  "495064": "{0} عزیز، سفارش شما به شماره {1} با کد پیگیری {2} با موفقیت پرداخت و ثبت شد. vekal.ir",
+  "495063": "سفارش جدید به شماره {0} توسط مشتری {1} با شماره تماس {2} و مبلغ {3} تومان ثبت گردید. vekal.ir",
+  "495065": "کاربر {0} عزیز، به خانواده آپراجکت خوش آمدید. vekal.ir"
+};
+
+const patternSelect = document.getElementById('patternSelect');
+const argsContainer = document.getElementById('argsContainer');
+const patternPreview = document.getElementById('patternPreview');
+
+patternSelect.addEventListener('change', function () {
+    argsContainer.innerHTML = '';
+    const selected = this.options[this.selectedIndex];
+    const bodyId = this.value;
+
+    if (!bodyId) {
+        patternPreview.style.display = 'none';
+        return;
+    }
+
+    patternPreview.style.display = 'block';
+    patternPreview.textContent = 'متن الگو: ' + patternTexts[bodyId];
+
+    const argLabels = selected.dataset.args ? selected.dataset.args.split(',') : [];
+    argLabels.forEach((label, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = `
+            <label>${label} (متغیر {${index}}):</label>
+            <input type="text" class="pattern-arg" data-index="${index}" required>
+        `;
+        argsContainer.appendChild(wrapper);
+    });
+});
+
+document.getElementById('smsForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const resultBox = document.getElementById('result');
+    resultBox.textContent = 'در حال ارسال...';
+
+    const to = this.querySelector('input[name="to"]').value.trim();
+    const bodyId = patternSelect.value;
+
+    if (!bodyId) {
+        resultBox.textContent = 'لطفاً یک الگو انتخاب کنید.';
+        return;
+    }
+
+    const argInputs = Array.from(document.querySelectorAll('.pattern-arg'))
+        .sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index))
+        .map(input => input.value.trim());
+
+    const payload = {
+        to: to,
+        bodyId: Number(bodyId),
+        args: argInputs
+    };
+
+    try {
+        const res = await fetch('send-sms.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        resultBox.textContent = JSON.stringify(data, null, 2);
+    } catch (err) {
+        resultBox.textContent = 'خطا: ' + err.message;
+    }
+});
+</script>
+</body>
+</html>

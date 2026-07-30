@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت سایزها | Vafa Admin</title>
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/admin/products.css">
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --sidebar-bg: #111;
+            --sidebar-text: #fff;
+            --page-bg: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e9ecef;
+            --text-main: #111;
+            --text-muted: #777;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            background-color: var(--page-bg);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            height: 100vh;
+            position: fixed;
+            inset-inline-start: 0;
+            top: 0;
+            padding: 2rem 1.4rem;
+            border-inline-end: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            font-size: 1rem;
+            letter-spacing: 0.24em;
+            margin: 0 0 2.5rem 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-links a {
+            color: #bdbdbd;
+            text-decoration: none;
+            font-size: 0.92rem;
+            display: block;
+            padding: 0.7rem 0.9rem;
+            line-height: 1.4;
+            border: 1px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            border-color: #2a2a2a;
+            background-color: #171717;
+        }
+
+        .main-content {
+            margin-right: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 2.5rem 2.5rem 3rem;
+            min-width: 0;
+        }
+
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .status-enabled {
+            background: #dff0d8;
+            color: #3c763d;
+        }
+
+        .status-disabled {
+            background: #f2dede;
+            color: #a94442;
+        }
+
+        .mobile-topbar {
+            display: none;
+        }
+
+        @media (max-width: 960px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(100%);
+                transition: transform 0.25s ease;
+                z-index: 50;
+                width: min(280px, 86vw);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+                padding: 5rem 1rem 1.5rem;
+            }
+
+            .mobile-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                position: fixed;
+                top: 0;
+                inset-inline: 0;
+                z-index: 60;
+                background: rgba(248,249,250,0.96);
+                backdrop-filter: blur(8px);
+                border-bottom: 1px solid var(--border-color);
+                padding: 0.85rem 1rem;
+            }
+
+            .mobile-topbar .title {
+                font-size: 0.95rem;
+                font-weight: 700;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+                border: 1px solid #ddd;
+                background: #fff;
+                color: #111;
+                padding: 0.55rem 0.8rem;
+                font-size: 1rem;
+                cursor: pointer;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-topbar">
+        <button class="mobile-menu-btn" id="menuBtn">☰</button>
+    </div>
+
+    <aside class="sidebar" id="sidebar">
+        <h2>
+            <img src="/assets/pics/vafalogo.png" alt="Vafa"
+                style="width: 200px; filter: grayscale(100%) brightness(0) invert(1);">
+        </h2>
+        <ul class="nav-links">
+            <li><a href="index.html">داشبورد</a></li>
+            <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+            <li><a href="sizes.html" class="active">سایزها</a></li>
+            <li><a href="products.html">محصولات</a></li>
+            <li><a href="orders.html">سفارشات</a></li>
+            <li><a href="customers.html">مشتریان</a></li>
+            <li><a href="/" id="logoutBtn">خروج</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        <div class="header-row">
+            <h1>مدیریت سایزها</h1>
+            <button class="btn btn-primary" id="addSizeBtn">افزودن سایز جدید</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>شناسه</th>
+                    <th>نام سایز</th>
+                    <th>دسته‌بندی</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody id="sizesTableBody">
+                <!-- Data loaded via JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal -->
+    <div id="sizeModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">افزودن سایز</h2>
+            <form id="sizeForm">
+                <input type="hidden" id="sizeId">
+                <div class="form-group">
+                    <label>نام سایز</label>
+                    <input type="text" id="sizeName" required placeholder="مثلاً S, M, XL, Large...">
+                </div>
+                <div class="form-group">
+                    <label>دسته‌بندی</label>
+                    <select id="sizeCategory" required></select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="sizeEnabled" checked>
+                        فعال (نمایش در سایت)
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">ذخیره</button>
+                    <button type="button" class="btn" onclick="closeModal()">انصراف</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let categories = [];
+
+        async function loadCategories() {
+            const res = await fetch("../api/admin/categories.php");
+            const data = await res.json();
+            categories = data.data;
+            const select = document.getElementById("sizeCategory");
+            select.innerHTML = '<option value="">انتخاب دسته‌بندی...</option>' +
+                categories.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+        }
+
+        async function loadSizes() {
+            const res = await fetch("../api/admin/sizes.php");
+            const data = await res.json();
+            console.log(data);
+
+            const body = document.getElementById("sizesTableBody");
+
+            if (data.success) {
+                body.innerHTML = data.data.map(s => `
+                    <tr>
+                        <td>${s.id}</td>
+                        <td>${s.size_name}</td>
+                        <td>${s.category_name}</td>
+                        <td>
+                            <span class="status-badge ${s.is_enabled != 0 ? 'status-enabled' : 'status-disabled'}">
+                                ${s.is_enabled != 0 ? 'فعال' : 'غیرفعال'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="action-btn edit-btn" onclick="editSize(${s.id}, '${s.size_name}', ${s.category_id}, ${s.is_enabled})">ویرایش</button>
+                            <button class="action-btn delete-btn" onclick="deleteSize(${s.id})">حذف</button>
+                        </td>
+                    </tr>
+                `).join("");
+            }
+        }
+
+        const modal = document.getElementById("sizeModal");
+        const form = document.getElementById("sizeForm");
+
+        document.getElementById("addSizeBtn").onclick = () => {
+            form.reset();
+            document.getElementById("sizeId").value = "";
+            document.getElementById("modalTitle").textContent = "افزودن سایز";
+            document.getElementById("sizeEnabled").checked = true;
+            modal.style.display = "block";
+        };
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = (e) => {
+            if (e.target === modal) closeModal();
+        };
+
+        function editSize(id, name, catId, enabled) {
+            document.getElementById("sizeId").value = id;
+            document.getElementById("sizeName").value = name;
+            document.getElementById("sizeCategory").value = catId;
+            document.getElementById("sizeEnabled").checked = !!enabled;
+            document.getElementById("modalTitle").textContent = "ویرایش سایز";
+            modal.style.display = "block";
+        }
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+
+            const payload = {
+                id: document.getElementById("sizeId").value,
+                size_name: document.getElementById("sizeName").value,
+                category_id: document.getElementById("sizeCategory").value,
+                is_enabled: document.getElementById("sizeEnabled").checked ? 1 : 0
+            };
+
+            const res = await fetch("../api/admin/sizes.php", {
+                method: "POST",
+                body: JSON.stringify(payload)
+            });
+
+            const result = await res.json();
+
+            if (result.success) {
+                closeModal();
+                loadSizes();
+            } else {
+                alert("خطا در ذخیره: " + result.message);
+            }
+        };
+
+        async function deleteSize(id) {
+            if (confirm("آیا از حذف این سایز مطمئن هستید؟")) {
+                await fetch(`../api/admin/sizes.php?id=${id}`, {
+                    method: "DELETE"
+                });
+                loadSizes();
+            }
+        }
+
+        document.getElementById('logoutBtn').onclick = (e) => {
+            e.preventDefault();
+            fetch('../api/admin/logout.php').then(() => window.location.href = 'login.html');
+        };
+
+        const sidebar = document.getElementById('sidebar');
+        const menuBtn = document.getElementById('menuBtn');
+
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        loadCategories();
+        loadSizes();
+    </script>
+</body>
+
+</html>

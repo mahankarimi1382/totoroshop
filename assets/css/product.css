@@ -1,0 +1,379 @@
+/* === Vafa Cigar Product Page CSS === */
+
+.product-container {
+  max-width: var(--spacing-container-max, 1280px);
+  margin: 64px auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+}
+
+@media (max-width: 900px) {
+  .product-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 16px;
+    margin: 32px auto;
+  }
+}
+
+/* Gallery and Images */
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.main-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--surface-container-high);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--outline);
+  cursor: zoom-in;
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.main-image:hover img {
+  transform: scale(1.5);
+}
+
+.secondary-images-list {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.secondary-images-list::-webkit-scrollbar {
+  display: none;
+}
+
+.secondary-images-list img {
+  flex: 0 0 auto;
+  width: 80px;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.secondary-images-list img:hover {
+  border-color: var(--outline-variant);
+}
+
+.secondary-images-list img.active-thumb {
+  border-color: var(--primary);
+}
+
+/* Product Info */
+.product-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: "Vazir", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.product-title {
+  font-family: "moraba", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--on-background);
+}
+
+.product-price {
+  font-family: "Vazir", sans-serif;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+
+.product-description {
+  font-family: "Vazir", sans-serif;
+  font-size: 1rem;
+  color: var(--on-surface-variant);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  white-space: pre-line;
+}
+
+/* Selectors */
+.selector-group {
+  margin-bottom: 24px;
+}
+
+.selector-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "moraba", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--on-background);
+}
+
+.size-guide-link {
+  font-family: "Vazir", sans-serif;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* Color Options */
+.color-options {
+  display: flex;
+  gap: 12px;
+}
+
+.color-options input[type="radio"] {
+  display: none;
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid var(--outline-variant);
+  display: inline-block;
+  position: relative;
+}
+
+.color-options input[type="radio"]:checked + .color-swatch::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+}
+
+/* Size options */
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.size-options input[type="radio"] {
+  display: none;
+}
+
+.size-box {
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: "Vazir", sans-serif;
+  font-size: 0.9rem;
+  color: var(--on-background);
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 50px;
+  text-align: center;
+}
+
+.size-options input[type="radio"]:checked + .size-box {
+  background-color: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.size-options .size-box:hover {
+  border-color: var(--primary);
+}
+
+.size-options input[type="radio"]:disabled + .size-box {
+  color: var(--on-surface-variant);
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: var(--surface-container-high);
+  text-decoration: line-through;
+  border-color: var(--outline);
+}
+
+/* Quantity and Add to Cart Buttons */
+.action-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 576px) {
+  .action-row {
+    flex-direction: column;
+  }
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-container-low);
+}
+
+.quantity-selector button {
+  width: 48px;
+  height: 48px;
+  font-size: 1.2rem;
+  color: var(--on-background);
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantity-selector button:hover {
+  background: var(--surface-container-high);
+}
+
+.quantity-selector input {
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: "Vazir", sans-serif;
+  font-size: 1rem;
+  color: var(--on-background);
+  pointer-events: none;
+}
+
+.add-to-cart-btn {
+  flex-grow: 1;
+  background-color: var(--tertiary); /* Warm Orange / Ember for Buy CTA */
+  color: var(--white);
+  font-family: "moraba", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  height: 48px;
+  transition: background-color 0.3s, transform 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: var(--tertiary-hover);
+  transform: translateY(-2px);
+}
+
+.sold-out-btn {
+  background: var(--surface-container-highest) !important;
+  color: var(--on-surface-variant) !important;
+  cursor: not-allowed !important;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Accordions */
+details {
+  border-top: 1px solid var(--outline);
+  padding: 16px 0;
+}
+
+details:last-child {
+  border-bottom: 1px solid var(--outline);
+}
+
+summary {
+  font-family: "moraba", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--on-background);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--primary);
+}
+
+details[open] summary::after {
+  content: "-";
+}
+
+.details-content {
+  padding-top: 12px;
+  font-family: "Vazir", sans-serif;
+  font-size: 0.95rem;
+  color: var(--on-surface-variant);
+  line-height: 1.8;
+}
+
+.details-content ul {
+  padding-right: 20px;
+  margin-top: 8px;
+}
+
+/* Size Guide Modal styling */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 28, 22, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: var(--surface-container-lowest);
+  padding: 32px;
+  border-radius: 16px;
+  max-width: 640px;
+  width: 90%;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+  border: 1px solid var(--outline);
+  position: relative;
+}
+
+.modal-content img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}

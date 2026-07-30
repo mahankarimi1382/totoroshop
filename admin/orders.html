@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت سفارشات | Vafa Admin</title>
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --sidebar-bg: #111;
+            --sidebar-text: #fff;
+            --page-bg: #f8f9fa;
+            --card-bg: #fff;
+            --border-color: #e9ecef;
+            --text-main: #111;
+            --text-muted: #777;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            background-color: var(--page-bg);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            height: 100vh;
+            position: fixed;
+            inset-inline-start: 0;
+            top: 0;
+            padding: 2rem 1.4rem;
+            border-inline-end: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            font-size: 1rem;
+            letter-spacing: 0.24em;
+            margin: 0 0 2.5rem 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-links a {
+            color: #bdbdbd;
+            text-decoration: none;
+            font-size: 0.92rem;
+            display: block;
+            padding: 0.7rem 0.9rem;
+            line-height: 1.4;
+            border: 1px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            border-color: #2a2a2a;
+            background-color: #171717;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-right: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 2.5rem 2.5rem 3rem;
+            min-width: 0;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-align: right;
+            padding: 1.1rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            background: #fafafa;
+        }
+
+        td {
+            text-align: right;
+            padding: 1.1rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        tbody tr:hover {
+            background: #fcfcfc;
+        }
+
+        /* Buttons & Components */
+        .btn {
+            padding: 0.4rem 0.8rem;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            background: #fff;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #f0f0f0;
+        }
+
+        .btn-primary {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+        }
+
+        .status-select {
+            padding: 0.35rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            background: #fff;
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: #fff;
+            margin: 2% auto;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .mobile-topbar {
+            display: none;
+        }
+
+        @media (max-width: 960px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(100%);
+                transition: transform 0.25s ease;
+                z-index: 1100;
+                width: min(280px, 86vw);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+                padding: 5rem 1rem 1.5rem;
+            }
+
+            .mobile-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                top: 0;
+                inset-inline: 0;
+                z-index: 1050;
+                background: rgba(248, 249, 250, 0.96);
+                backdrop-filter: blur(8px);
+                border-bottom: 1px solid var(--border-color);
+                padding: 0.85rem 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+                border: 1px solid #ddd;
+                background: #fff;
+                padding: 0.55rem 0.8rem;
+                font-size: 1rem;
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-topbar">
+        <button class="mobile-menu-btn" id="menuBtn">☰</button>
+        <span style="font-weight: bold;">پنل مدیریت</span>
+    </div>
+
+    <aside class="sidebar" id="sidebar">
+        <h2>
+            <img src="/assets/pics/vafalogo.png" alt="vafa Secondary"
+                style="width: 200px; filter: grayscale(100%) brightness(0) invert(1);">
+        </h2>
+        <ul class="nav-links">
+            <li><a href="index.html">داشبورد</a></li>
+            <li><a href="categories.html">دسته‌بندی‌ها</a></li>
+            <li><a href="sizes.html">سایزها</a></li>
+            <li><a href="products.html">محصولات</a></li>
+            <li><a href="orders.html" class="active">سفارشات</a></li>
+            <li><a href="customers.html">مشتریان</a></li>
+            <li><a href="/" id="logoutBtn">خروج</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        <h1>سفارشات</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>شناسه</th>
+                    <th>مشتری</th>
+                    <th>مبلغ (تومان)</th>
+                    <th>وضعیت</th>
+                    <th>تاریخ</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-top:0;">جزئیات سفارش</h2>
+            <hr style="border:0; border-top:1px solid #eee; margin:1.5rem 0;">
+            <div id="orderDetailsContent"></div>
+            <div style="text-align: left; margin-top: 2rem;">
+                <button onclick="closeOrderModal()" class="btn btn-primary">بستن</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const orderModal = document.getElementById('orderModal');
+        const orderContent = document.getElementById('orderDetailsContent');
+
+        function closeOrderModal() { orderModal.style.display = 'none'; }
+
+        async function loadOrders() {
+            const res = await fetch('../api/admin/orders.php');
+            const data = await res.json();
+            const orders = data.data;
+            const body = document.getElementById('ordersTableBody');
+            
+            body.innerHTML = orders.map(o => `
+                <tr>
+                    <td>#${o.id}</td>
+                    <td>${o.full_name}</td>
+                    <td>${Number(o.total_price).toLocaleString('fa-IR')}</td>
+                    <td>
+                        <select class="status-select" onchange="updateStatus(${o.id}, this.value)">
+                            <option value="Pending" ${o.status == 'Pending' ? 'selected' : ''}>در انتظار</option>
+                            <option value="Confirmed" ${o.status == 'Confirmed' ? 'selected' : ''}>تایید شده</option>
+                            <option value="Processing" ${o.status == 'Processing' ? 'selected' : ''}>در حال پردازش</option>
+                            <option value="Shipped" ${o.status == 'Shipped' ? 'selected' : ''}>ارسال شده</option>
+                            <option value="Delivered" ${o.status == 'Delivered' ? 'selected' : ''}>تحویل شده</option>
+                            <option value="Rejected" ${o.status == 'Rejected' ? 'selected' : ''}>رد شده</option>
+                        </select>
+                    </td>
+                    <td>${new Date(o.created_at).toLocaleDateString('fa-IR')}</td>
+                    <td><button class="btn" onclick="viewOrder(${o.id})">مشاهده جزئیات</button></td>
+                </tr>
+            `).join('');
+        }
+
+        async function updateStatus(id, status) {
+            const res = await fetch('../api/admin/orders.php', {
+                method: 'POST',
+                body: JSON.stringify({ id, status })
+            });
+            const result = await res.json();
+            if(result.success) {
+                alert('وضعیت با موفقیت تغییر کرد');
+            } else {
+                alert('خطا در تغییر وضعیت');
+            }
+        }
+
+        async function viewOrder(id) {
+            const res = await fetch(`../api/admin/orders.php?id=${id}`);
+            const data = await res.json();
+            const order = data.data;
+
+            orderContent.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; line-height: 1.8;">
+                    <div>
+                        <p><strong>مشتری:</strong> ${order.full_name}</p>
+                        <p><strong>تلفن:</strong> <span dir="ltr">${order.phone_number}</span></p>
+                        <p><strong>کد پستی:</strong> ${order.postal_code || '-'}</p>
+                    </div>
+                    <div>
+                        <p><strong>تاریخ:</strong> ${new Date(order.created_at).toLocaleString('fa-IR')}</p>
+                        <p><strong>وضعیت فعلی:</strong> ${order.status}</p>
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <p><strong>آدرس:</strong> ${order.address}</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size:1rem; border-bottom: 2px solid #eee; padding-bottom: 0.5rem;">اقلام سفارش</h3>
+                <table style="width:100%; margin-top:1rem; border:none;">
+                    <thead>
+                        <tr>
+                            <th style="background:none;">محصول</th>
+                            <th style="background:none;">سایز</th>
+                            <th style="background:none;">تعداد</th>
+                            <th style="background:none;">فی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${order.items.map(item => `
+                            <tr>
+                                <td>${item.product_name}</td>
+                                <td>${item.size || '-'}</td>
+                                <td>${item.quantity}</td>
+                                <td>${Number(item.price).toLocaleString('fa-IR')}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                <div style="text-align: left; margin-top: 1.5rem; font-size: 1.2rem; font-weight: bold;">
+                    جمع کل: ${Number(order.total_price).toLocaleString('fa-IR')} تومان
+                </div>
+            `;
+            orderModal.style.display = 'block';
+        }
+
+        // Sidebar and Logout logic
+        const sidebar = document.getElementById('sidebar');
+        const menuBtn = document.getElementById('menuBtn');
+        
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            fetch('../api/admin/logout.php').then(() => window.location.href = 'login.html');
+        });
+
+        // Initialize
+        loadOrders();
+        
+        // Close modal when clicking outside
+        window.onclick = (e) => {
+            if (e.target === orderModal) closeOrderModal();
+        };
+    </script>
+</body>
+
+</html>

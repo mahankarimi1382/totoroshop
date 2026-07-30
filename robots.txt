@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# بلاک کردن پنل مدیریت
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://vekal.ir/sitemap.xml

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبد خرید | وفا سیگار</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/landing.css">
+    <link rel="stylesheet" href="assets/css/cart.css">
+    <link rel="icon" type="image/png" href="assets/pics/favicon.png">
+</head>
+
+<body>
+
+    <svg style="display: none;">
+        <symbol id="icon-bag" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </symbol>
+    </svg>
+
+    <header>
+        <div style="width: 100%;" class="container flex items-center justify-between">
+            <button class="mobile-menu-btn" aria-label="منو"><svg class="icon-svg"><use href="#icon-menu"></use></svg></button>
+            <nav class="main-nav">
+                <a href="index.html">صفحه اصلی</a>
+                <a href="shop.html">فروشگاه</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">دسته‌بندی‌ها</a>
+                    <div class="dropdown-menu" id="categories-dropdown"></div>
+                </div>
+                <a href="index.html#new-arrivals">جدیدترین‌ها</a>
+                <a href="shop.html?featured=1" class="nav-featured">طراحی ویژه</a>
+            </nav>
+
+            <div class="brand-logo-container">
+                <a href="index.html" class="brand-logo-text">وفا سیگار</a>
+            </div>
+
+            <div class="header-actions">
+                 <a href="cart.html" aria-label="کیسه خرید" class="cart-btn">
+                    سبد خرید
+                    <svg class="icon-svg">
+                        <use href="#icon-bag"></use>
+                    </svg>
+                    <span class="bag-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="cart-container container transition-all duration-1000 opacity-0 translate-y-10" style="margin-top: 2rem;">
+        <h1 class="page-title">سبد خرید شما <span id="cartItemCount">(۰ آیتم)</span></h1>
+        <div class="cart-layout">
+            <div class="cart-items" id="cartItemsContainer"></div>
+            <div class="order-summary">
+                <h2 class="summary-title">خلاصه خرید</h2>
+                <div class="summary-row"><span>قیمت کل محصولات</span><span id="subtotalPrice">۰ تومان</span></div>
+                <div class="summary-row"><span>بسته‌بندی ویژه وفا سیگار</span><span>رایگان</span></div>
+                
+                <div class="summary-row">
+                    <span>هزینه ارسال سفارش</span>
+                    <span id="shippingCost">۰ تومان</span>
+                </div>
+                
+                <div class="summary-divider"></div>
+                <div class="summary-total"><span>جمع کل خرید</span><span id="totalPrice">۰ تومان</span></div>
+                <button class="checkout-btn" id="checkoutBtn">تکمیل اطلاعات و خرید</button>
+                <a href="shop.html" class="continue-shopping">ادامه سفارش و مرور محصولات</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">تکمیل اطلاعات ارسال</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="fullName">نام و نام خانوادگی <span style="color: var(--tertiary);">*</span></label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="مثال: علی علوی">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">شماره موبایل گیرنده <span style="color: var(--tertiary);">*</span></label>
+                    <input type="tel" id="phone" name="phone" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" pattern="09[0-9]{9}">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label for="province">استان <span style="color: var(--tertiary);">*</span></label>
+                        <input type="text" id="province" name="province" required placeholder="مثال: تهران">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">شهر <span style="color: var(--tertiary);">*</span></label>
+                        <input type="text" id="city" name="city" required placeholder="مثال: تهران">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="addressDetail">آدرس دقیق پستی <span style="color: var(--tertiary);">*</span></label>
+                    <textarea id="addressDetail" name="addressDetail" required placeholder="خیابان، کوچه، پلاک و واحد..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="postalCode">کد پستی ۱۰ رقمی <span style="color: var(--tertiary);">*</span></label>
+                    <input type="text" id="postalCode" name="postalCode" required placeholder="۱۰ رقم بدون خط تیره" pattern="[0-9]{10}">
+                </div>
+
+                <button type="submit" class="submit-order-btn">ثبت نهایی سفارش و پرداخت</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/cart-page.js" defer></script>
+</body>
+</html>
