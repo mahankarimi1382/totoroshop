@@ -203,7 +203,7 @@ if (imageEl) {
         }
     }
 
-    document.title = product.name + " | وفا سیگار";
+    document.title = product.name + " | توتورو شاپ";
     setupSoldOutState(product);
 }
 
