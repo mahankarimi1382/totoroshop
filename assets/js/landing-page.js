@@ -1,4 +1,4 @@
-// ۱. بارگذاری محصولات ویژه برای بخش بالایی (خطوط طراحی)
+// ۱. بارگذاری محصولات ویژه برای بخش بالایی (انتخاب‌های ویژه)
 async function loadFeaturedProducts() {
     try {
         const res = await fetch("/api/product_featured.php");
@@ -11,7 +11,7 @@ async function loadFeaturedProducts() {
     }
 }
 
-// ۲. بارگذاری محصولات ویترین برای بخش پایینی (تازه‌های مزون)
+// ۲. بارگذاری محصولات ویترین برای بخش پایینی (تازه‌های فروشگاه)
 async function loadVitrinProducts() {
     try {
         const res = await fetch("/api/product_vitrin.php");
@@ -63,7 +63,7 @@ function renderFeatured(products) {
     `).join("");
 }
 
-// رندر بخش پایینی (استایل کارت محصول) - تازه‌های مزون
+// رندر بخش پایینی (استایل کارت محصول) - تازه‌های فروشگاه
 function renderVitrin(products) {
     console.log(products)
     const grid = document.getElementById("product-grid");
@@ -148,7 +148,7 @@ function initMobileDropdown() {
 
 document.addEventListener("DOMContentLoaded", () => {
     loadFeaturedProducts();    // اجرای بخش بالا
-    loadVitrinProducts();      // اجرای بخش تازه‌های مزون
+    loadVitrinProducts();      // اجرای بخش تازه‌های فروشگاه
     loadCollectionProducts();  // اجرای بخش کالکشن‌های محدود
     initMobileDropdown();
 });
@@ -171,7 +171,7 @@ if (newsletterForm) {
             });
             const result = await res.json();
             if (result.success) {
-                showToast("به وفا سیگار خوش آمدید!", "#4f6145");
+                showToast("به توتورو شاپ خوش آمدید!", "#4f6145");
                 newsletterForm.reset();
                 if (result.isNew) {
                     sendWelcomeSms(phone);

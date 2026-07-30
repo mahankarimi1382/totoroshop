@@ -5,4 +5,4 @@ Allow: /
 Disallow: /admin/
 
 # Sitemap
-Sitemap: https://vekal.ir/sitemap.xml
+Sitemap: https://totoroshop.ir/sitemap.xml
